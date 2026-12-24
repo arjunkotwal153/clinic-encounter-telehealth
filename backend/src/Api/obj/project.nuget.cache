@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "PEBgRQY9Wtk=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\PC\\Downloads\\github projects\\healthcare\\backend\\src\\Api\\Healthcare.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.1\\microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512",
+    "C:\\Users\\PC\\.nuget\\packages\\microsoft.openapi\\3.11.0\\microsoft.openapi.3.11.0.nupkg.sha512"
+  ],
+  "logs": []
+}
