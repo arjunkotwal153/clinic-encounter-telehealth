@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- ==================== 3D ANIMATED WAVE HERO HEADER ==================== -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,45:0284c7,100:06b6d4&height=230&section=header&text=ClinicEncounter&fontSize=64&fontColor=ffffff&fontAlignY=38&desc=US%20Healthcare%20EHR%20%26%20Telehealth%20Console&descSize=22&descAlignY=60&animation=fadeIn" width="100%" alt="ClinicEncounter Banner"/>
+
 
 <!-- ==================== LIVE TYPING TRANSITION SUBTITLE ==================== -->
 <a href="https://git.io/typing-svg">
