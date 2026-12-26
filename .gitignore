@@ -1,0 +1,17 @@
+# Backend (.NET build outputs & local files)
+backend/**/bin/
+backend/**/obj/
+backend/**/*.user
+
+# Local secrets & environment files
+appsettings.Development.json
+.env
+
+# Frontend (safety net in case root commands run)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

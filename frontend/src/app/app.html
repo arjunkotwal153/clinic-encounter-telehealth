@@ -1,0 +1,255 @@
+@if (isLoginRoute()) {
+  <router-outlet />
+} @else {
+  <div class="app-shell">
+    <!-- 1. Slim Left Icon Rail (56px) -->
+    <aside class="icon-rail" aria-label="Workspace switcher">
+      <div class="rail-brand" title="ClinicEncounter">CE</div>
+
+      <a routerLink="/dashboard" routerLinkActive="active" class="rail-btn" title="Dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+      </a>
+
+      @if (activeRole() !== 'Patient') {
+        <a routerLink="/patients" routerLinkActive="active" class="rail-btn" title="Patients">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </a>
+      }
+
+      <a routerLink="/appointments" routerLinkActive="active" class="rail-btn" title="Appointments">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </a>
+
+      @if (activeRole() === 'Doctor') {
+        <a routerLink="/encounters" routerLinkActive="active" class="rail-btn" title="Encounters & SOAP">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </a>
+      }
+
+      @if (activeRole() === 'Patient') {
+        <a routerLink="/my-reports" routerLinkActive="active" class="rail-btn" title="My Reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </a>
+      }
+
+      <div class="rail-spacer"></div>
+
+      <button type="button" class="rail-btn" (click)="signOut()" title="Sign out / Login screen">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </button>
+
+      <div class="rail-avatar" [title]="activeRole() + ' Mode'">
+        {{ activeRole()[0] }}
+      </div>
+    </aside>
+
+    <!-- 2. Structured Sidebar (232px) -->
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-title">ClinicEncounter</div>
+        <div class="sidebar-sub">US Healthcare · FHIR R4</div>
+      </div>
+
+      @if (activeRole() === 'Doctor') {
+        <a routerLink="/encounters" class="btn btn-primary btn-block">
+          + New Encounter
+        </a>
+      }
+
+      <div class="sidebar-group">
+        <div class="sidebar-section-label">Workspace</div>
+        <a routerLink="/dashboard" routerLinkActive="active" class="sidebar-link">
+          <span>Overview</span>
+        </a>
+
+        @if (activeRole() !== 'Patient') {
+          <a routerLink="/patients" routerLinkActive="active" class="sidebar-link">
+            <span>Patients</span>
+            <span class="sidebar-count">PHI</span>
+          </a>
+        }
+
+        <a routerLink="/appointments" routerLinkActive="active" class="sidebar-link">
+          <span>{{ activeRole() === 'Patient' ? 'My Appointments' : 'Appointments' }}</span>
+        </a>
+
+        @if (activeRole() === 'Doctor') {
+          <a routerLink="/encounters" routerLinkActive="active" class="sidebar-link">
+            <span>Encounters &amp; SOAP</span>
+          </a>
+        }
+
+        @if (activeRole() === 'Patient') {
+          <a routerLink="/my-reports" routerLinkActive="active" class="sidebar-link">
+            <span>My Reports</span>
+            <span class="sidebar-count">PDF</span>
+          </a>
+        }
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-section-label">Compliance</div>
+        <button type="button" class="sidebar-link compliance-btn" (click)="openCompliance('audit')">
+          <span>Audit Trail</span>
+          <span class="badge badge-completed">On</span>
+        </button>
+        <button type="button" class="sidebar-link compliance-btn" (click)="openCompliance('encryption')">
+          <span>Encryption</span>
+          <span class="sidebar-count">TLS</span>
+        </button>
+        <button type="button" class="sidebar-link compliance-btn" (click)="openCompliance('synthetic')">
+          <span>Data Mode</span>
+          <span class="sidebar-count">Synthetic</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="role-card">
+          <div class="role-card-label">Active Role (RBAC)</div>
+          <div class="role-card-sub">{{ roleSubtitle() }}</div>
+          <select
+  class="role-select"
+  [value]="activeRole()"
+  (change)="onRoleChange($event)"
+  aria-label="Switch active role">
+  @for (role of roles; track role) {
+    <option [value]="role" [selected]="role === activeRole()">{{ role }}</option>
+  }
+</select>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 3. Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>ClinicEncounter</span>
+          <span class="sep">/</span>
+          <strong>{{ currentPageTitle() }}</strong>
+          <span class="badge" [class]="roleBadgeClass()">{{ activeRole() }}</span>
+        </div>
+
+        <form class="topbar-search" (submit)="onSearchSubmit($event)">
+          <input
+            #globalSearchInput
+            type="search"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+            placeholder="Search patients, ICD-10, appointments..."
+            aria-label="Search workspace" />
+          <button type="submit" class="search-submit-btn" aria-label="Run search" title="Search">
+            Search
+          </button>
+        </form>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="session-pill tabular-nums"
+            [class.session-warn]="timerWarning()"
+            (click)="lockNow()"
+            title="Click to test HIPAA session lock">
+            <span class="dot"></span>
+            <span>Session {{ formattedTimer() }}</span>
+          </button>
+
+          @if (activeRole() === 'Admin' || activeRole() === 'Doctor') {
+            <a routerLink="/patients" class="btn">+ Patient</a>
+          }
+          @if (activeRole() !== 'Billing') {
+            <a routerLink="/appointments" class="btn btn-primary">+ Appointment</a>
+          }
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+
+  <!-- Compliance Info Modal -->
+  @if (complianceModal(); as panel) {
+    <div class="lock-overlay" (click)="closeCompliance()">
+      <div class="lock-card compliance-modal" (click)="$event.stopPropagation()">
+        @if (panel === 'audit') {
+          <div class="badge badge-completed">Immutable Audit Trail · Active</div>
+          <h2>Recent ePHI Access Log</h2>
+          <p>Every role switch and record view is tracked for HIPAA accountability (synthetic demo log).</p>
+          <div class="audit-list">
+            @for (entry of demoAuditLogs(); track $index) {
+              <div class="audit-item">
+                <strong>{{ entry.action }}</strong>
+                <span>{{ entry.role }} · {{ entry.resource }}</span>
+                <small>{{ entry.time }}</small>
+              </div>
+            }
+          </div>
+        } @else if (panel === 'encryption') {
+          <div class="badge badge-scheduled">HIPAA Technical Safeguards</div>
+          <h2>Encryption &amp; Transport Security</h2>
+          <p>
+            <strong>In transit:</strong> HTTPS / TLS 1.3 recommended for production deployment.<br />
+            <strong>At rest:</strong> AES-256 encrypted SQL Server / storage volumes.<br />
+            <strong>Auth:</strong> MFA (2FA) &amp; automatic 15-minute inactivity lock active.
+          </p>
+        } @else {
+          <div class="badge badge-waiting">Zero Real PHI</div>
+          <h2>Synthetic Data Mode</h2>
+          <p>
+            All patients, appointments, providers, and audit entries in this workspace are fake synthetic records created strictly for portfolio demonstration.
+          </p>
+        }
+        <button type="button" class="btn btn-primary btn-block" (click)="closeCompliance()">
+          Close
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Simulated HIPAA Auto-Lock Overlay -->
+  @if (sessionLocked()) {
+    <div class="lock-overlay">
+      <div class="lock-card">
+        <div class="lock-badge">HIPAA Session Timeout</div>
+        <h2>Session locked for privacy</h2>
+        <p>
+          After 15 minutes of inactivity, access to ePHI is automatically paused to protect patient records.
+        </p>
+        <button type="button" class="btn btn-primary btn-block" (click)="unlockSession()">
+          Resume Demo Session
+        </button>
+      </div>
+    </div>
+  }
+}

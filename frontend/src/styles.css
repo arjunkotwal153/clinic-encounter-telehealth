@@ -1,0 +1,691 @@
+/* ==========================================================================
+   ClinicEncounter — Enterprise Clinical Light Theme (Tessera-inspired)
+   Zero glassmorphism. Hairline borders, crisp hierarchy, tabular numerals.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #f7f8fa;
+  --bg-sidebar: #fcfcfd;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-hover: #f9fafb;
+
+  /* Borders */
+  --border-light: #eef0f3;
+  --border-default: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Typography */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-subtle: #9ca3af;
+
+  /* Brand & Clinical Accents */
+  --accent-dark: #18181b;
+  --accent-dark-hover: #27272a;
+  --blue-600: #2563eb;
+  --blue-50: #eff6ff;
+  --green-600: #16a34a;
+  --green-50: #f0fdf4;
+  --amber-500: #f59e0b;
+  --amber-50: #fffbeb;
+  --purple-600: #7c3aed;
+  --purple-50: #f5f3ff;
+  --red-600: #dc2626;
+  --red-50: #fef2f2;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Subtle elevation */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before,
+body::after {
+  content: none !important;
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3-Zone App Shell ---------- */
+.app-shell {
+  display: grid;
+  grid-template-columns: 56px 232px 1fr;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+}
+
+.icon-rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 8px;
+}
+
+.rail-brand {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--blue-600);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.rail-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rail-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.rail-btn.active {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-default);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-section-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  padding: 0 8px;
+  margin-bottom: 4px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-link:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.sidebar-link.active {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.sidebar-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Top Navigation Bar ---------- */
+.navbar,
+.topbar {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-default) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  height: 54px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Hide duplicate inner topbars inside sub-pages */
+app-patients .topbar,
+app-appointments .topbar,
+app-encounters .topbar {
+  display: none !important;
+}
+
+/* Reset old dark :host backgrounds across all sub-pages */
+app-dashboard,
+app-patients,
+app-appointments,
+app-encounters {
+  display: block !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  min-height: auto !important;
+}
+
+app-patients .shell,
+app-appointments .shell,
+app-encounters .shell {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* Force crisp light-theme typography inside Patients, Appointments & Encounters */
+app-patients h1,
+app-appointments h1,
+app-encounters h1 {
+  color: var(--text-primary) !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px !important;
+}
+
+app-patients h2,
+app-patients h3,
+app-appointments h2,
+app-appointments h3,
+app-encounters h2,
+app-encounters h3 {
+  color: var(--text-primary) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+}
+
+app-patients p,
+app-appointments p,
+app-encounters p,
+app-patients small,
+app-appointments small,
+app-encounters small {
+  color: var(--text-muted) !important;
+}
+
+app-patients label,
+app-appointments label,
+app-encounters label {
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+app-patients strong,
+app-appointments strong,
+app-encounters strong {
+  color: var(--text-primary) !important;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.breadcrumb strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ---------- Inputs & Search ---------- */
+.search-wrap,
+input,
+select,
+textarea {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-xs) !important;
+  backdrop-filter: none !important;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-wrap input {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.search-wrap:focus-within,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue-600) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-subtle) !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn,
+app-patients button,
+app-appointments button,
+app-encounters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm) !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover,
+app-patients button:hover,
+app-appointments button:hover,
+app-encounters button:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-primary,
+app-patients button[type="submit"],
+app-appointments button[type="submit"],
+app-encounters button[type="submit"] {
+  background: var(--accent-dark) !important;
+  border-color: var(--accent-dark) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+app-patients button[type="submit"]:hover,
+app-appointments button[type="submit"]:hover,
+app-encounters button[type="submit"]:hover {
+  background: var(--accent-dark-hover) !important;
+  border-color: var(--accent-dark-hover) !important;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Underlined Page Tabs ---------- */
+.page-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--border-default);
+  margin: 12px 0 20px;
+}
+
+.page-tab {
+  padding: 8px 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  margin-bottom: -1px;
+}
+
+.page-tab.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom-color: var(--text-primary);
+}
+
+/* ---------- Clean Enterprise Cards ---------- */
+.kpi-card,
+.pipeline-strip,
+.panel,
+.activity-card,
+.profile-card,
+.upcoming-card,
+.summary-cta,
+.table-card,
+.form-card,
+.enc-card,
+.card {
+  position: relative;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-xs) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--text-primary) !important;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.kpi-card::before,
+.panel::before,
+.profile-card::before,
+.upcoming-card::before,
+.summary-cta::before,
+.pipeline-strip::before {
+  content: none !important;
+  display: none !important;
+}
+
+.kpi-card:hover,
+.panel:hover,
+.upcoming-card:hover,
+.summary-cta:hover {
+  transform: none !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* ---------- Pastel Identity Banner ---------- */
+.profile-banner {
+  height: 88px;
+  background: linear-gradient(120deg, #fce7f3 0%, #e0e7ff 45%, #dbeafe 78%, #d1fae5 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  color: #ffffff;
+  border: 3px solid var(--bg-surface);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: -28px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Status Pills & Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.badge-live {
+  background: var(--red-50);
+  color: var(--red-600);
+  border-color: #fee2e2;
+}
+
+.badge-online,
+.badge-completed {
+  background: var(--green-50);
+  color: var(--green-600);
+  border-color: #dcfce7;
+}
+
+.badge-scheduled {
+  background: var(--blue-50);
+  color: var(--blue-600);
+  border-color: #dbeafe;
+}
+
+.badge-waiting,
+.badge-pending {
+  background: var(--amber-50);
+  color: #b45309;
+  border-color: #fef3c7;
+}
+
+/* ---------- Clean Data Tables ---------- */
+table,
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+.table th {
+  background: var(--bg-hover) !important;
+  color: var(--text-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-default) !important;
+}
+
+table td,
+.table td {
+  padding: 11px 14px;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  vertical-align: middle;
+}
+
+table tbody tr:hover,
+.table tbody tr:hover {
+  background: var(--bg-hover) !important;
+}
+
+.pagination {
+  background: var(--bg-surface) !important;
+  color: var(--text-muted) !important;
+  border-top: 1px solid var(--border-default) !important;
+  padding: 10px 14px;
+}
+
+/* ---------- Responsive Shell ---------- */
+@media (max-width: 1080px) {
+  .app-shell {
+    grid-template-columns: 56px 1fr;
+  }
+  .sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .icon-rail {
+    display: none;
+  }
+}
+/* ==========================================================================
+   Clinical Color Polish — Buttons, Avatars, Pills & Pagination
+   ========================================================================== */
+
+/* Primary Submit / Action Buttons (Clinical Blue) */
+.btn-primary,
+app-patients button[type="submit"],
+app-appointments button[type="submit"],
+app-encounters button[type="submit"] {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.22) !important;
+}
+
+.btn-primary:hover,
+app-patients button[type="submit"]:hover,
+app-appointments button[type="submit"]:hover,
+app-encounters button[type="submit"]:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+
+/* Disabled Primary Button (soft blue-gray instead of flat dark gray) */
+app-patients button[type="submit"]:disabled,
+app-appointments button[type="submit"]:disabled,
+app-encounters button[type="submit"]:disabled {
+  background: #93c5fd !important;
+  border-color: #93c5fd !important;
+  color: #ffffff !important;
+  opacity: 0.9 !important;
+  cursor: not-allowed !important;
+}
+
+/* Toolbar Search Button (Indigo/Blue Soft Accent) */
+app-patients .toolbar button,
+app-patients .search-bar button,
+app-appointments .toolbar button,
+app-encounters .toolbar button,
+app-patients form + div button {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+  font-weight: 600 !important;
+}
+
+app-patients .toolbar button:hover,
+app-patients .search-bar button:hover,
+app-appointments .toolbar button:hover,
+app-encounters .toolbar button:hover {
+  background: #dbeafe !important;
+  border-color: #93c5fd !important;
+}
+
+/* Pagination Previous / Next Buttons (Clean Light Surface) */
+.pagination button,
+.pagination .btn {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  color: #374151 !important;
+  font-weight: 500 !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+
+.pagination button:hover:not(:disabled),
+.pagination .btn:hover:not(:disabled) {
+  background: #f3f4f6 !important;
+  border-color: #9ca3af !important;
+  color: #111827 !important;
+}
+
+.pagination button:disabled,
+.pagination .btn:disabled {
+  background: #f9fafb !important;
+  border-color: #e5e7eb !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+}
+
+/* Table Patient Avatars (Soft Clinical Blue instead of black) */
+app-patients table .avatar,
+app-patients .patient-avatar,
+app-patients td span[class*="avatar"],
+app-patients td div[class*="avatar"] {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #bfdbfe !important;
+  font-weight: 700 !important;
+}
+
+/* Gender Pills (Soft Slate/Indigo instead of black) */
+app-patients table .pill,
+app-patients table .badge,
+app-patients table span[class*="gender"],
+app-patients table td:nth-child(4) span {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 600 !important;
+}
+
+/* Alternate warm rose tint for Female / sky tint for Male if class names exist */
+app-patients .female,
+app-patients .badge-female {
+  background: #fdf2f8 !important;
+  color: #be185d !important;
+  border-color: #fbcfe8 !important;
+}
+
+app-patients .male,
+app-patients .badge-male {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe !important;
+}
+
+/* Edit Button (Soft Blue) */
+app-patients table button,
+app-appointments table button {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #2563eb !important;
+  font-weight: 600 !important;
+}
+
+app-patients table button:hover,
+app-appointments table button:hover {
+  background: #dbeafe !important;
+}
