@@ -179,7 +179,7 @@ import { RoleService, UserRole } from '../../core/services/role.service';
         <!-- Right Panel: Lottie Medical Animation -->
         <aside class="hero-side" aria-hidden="true">
           <dotlottie-wc
-            src="/medical-login.lottie"
+            src="medical-login.lottie"
             autoplay
             loop
             class="lottie-hero">

@@ -7,12 +7,12 @@ import { PatientReportsComponent } from './features/patient-portal/patient-repor
 import { LoginComponent } from './features/auth/login.component';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'patients', component: PatientsComponent },
   { path: 'appointments', component: AppointmentsComponent },
   { path: 'encounters', component: EncountersComponent },
   { path: 'my-reports', component: PatientReportsComponent },
-  { path: 'login', component: LoginComponent },
-  { path: '**', redirectTo: 'dashboard' }
+  { path: '**', redirectTo: 'login' }
 ];
